@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab Maya Hukum Dasar Kimia</title>
+<meta name="claude:search" content="Laboratorium virtual kimia untuk kelas X (Fase E). Murid memilih alat dan bahan, mengatur variabel, menjalankan simulasi, lalu membandingkan lima hukum dasar kimia: Lavoisier, Proust, Dalton, Gay-Lussac, dan Avogadro. Tampilannya seperti meja lab gelap dengan kertas milimeter dan tabel perbandingan skenario.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ef;--sf:#fff;--ink:#102a33;--mu:#566b72;--ln:#cfdad6;--ac:#1f7a6d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a1f;--sf:#132830;--ink:#e6f0ee;--mu:#9bb3b8;--ln:#26414a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1a1f;--sf:#132830;--ink:#e6f0ee;--mu:#9bb3b8;--ln:#26414a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,h4,.tab{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}
+h1{margin:0;font-size:clamp(28px,5vw,46px);letter-spacing:-.02em;line-height:1.1;font-weight:800}
+.lead{color:var(--mu);max-width:62ch;margin:8px 0 0}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 12px;max-width:1180px;margin:0 auto}
+.tab{flex:0 0 auto;border:2px solid var(--ln);background:var(--sf);color:var(--ink);padding:9px 14px 12px;border-radius:12px 12px 4px 4px;font-size:15px;font-weight:600;cursor:pointer;text-align:left}
+.tab small{display:block;font:400 12px "Instrument Sans",sans-serif;color:var(--mu)}
+.tab[aria-selected=true]{border-color:var(--c);box-shadow:inset 0 -5px 0 var(--c)}
+.tab:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#m{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding-bottom:20px}
+@media(min-width:1000px){#m{grid-template-columns:290px minmax(0,1fr) 290px}}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:12px}
+.pn h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+.n{background:var(--ac);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px}
+.chs{display:grid;gap:8px}
+.ch{text-align:left;border:2px solid var(--ln);background:transparent;color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit}
+.ch b{display:block;font-weight:600}.ch small{display:block;color:var(--mu);font-size:13px}
+.ch.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--sf))}
+.fl{display:block;margin-bottom:10px;font-size:14px}
+select{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--ac);margin-top:4px}
+.run,.sv2{width:100%;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:13px;font:600 16px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.run:disabled{opacity:.6;cursor:wait}
+.sv2{margin-top:10px;background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.ghostb{margin-top:10px;background:transparent;border:1px solid var(--ln);color:var(--mu);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.stage{background:#0e2229;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;border-radius:12px;min-height:420px;color:#e6f0ee;padding:16px;position:relative}
+.law{margin:0 0 12px;font-size:14px;color:#b9d0d4;max-width:60ch}.law b{color:#fff}
+.sv{width:100%;max-height:300px;display:block}.sv text{fill:#e6f0ee;font:13px "Instrument Sans",sans-serif}
+.reads{display:flex;gap:12px;margin-top:8px}.reads div{flex:1;background:#173742;border-radius:8px;padding:8px 12px}.reads small{display:block;color:#9bb3b8}.reads b{font:700 22px "Bricolage Grotesque",sans-serif}
+.work{position:absolute;inset:auto 16px 16px auto;background:#f2a31b;color:#102a33;font-weight:600;padding:6px 12px;border-radius:20px;animation:pl .6s infinite alternate}
+@keyframes pl{to{opacity:.45}}
+.grps{display:flex;gap:18px;flex-wrap:wrap}.grp{flex:1 1 200px;min-width:0}.grp h4{margin:0 0 6px;font-size:14px;color:#b9d0d4}
+.bars{display:flex;gap:10px;height:210px;align-items:flex-end}
+.b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;text-align:center;min-width:0}
+.b em{font-style:normal;font-weight:600;margin-bottom:3px}.b span{margin-top:4px;color:#b9d0d4}
+.bw{width:100%;max-width:60px;height:150px;display:flex;align-items:flex-end}
+.bf{width:100%;border-radius:4px 4px 0 0;transform-origin:bottom;animation:gr .9s ease-out}
+@keyframes gr{from{transform:scaleY(0)}}
+.dt{animation:gr .6s ease-out;transform-box:fill-box;transform-origin:center}
+.ghost,.cap{color:#9bb3b8;font-size:14px}
+.res table,.tb{width:100%;border-collapse:collapse;font-size:14px}
+.res th{text-align:left;font-weight:400;color:var(--mu);padding:5px 8px 5px 0;vertical-align:top}.res td{padding:5px 0;font-weight:600;text-align:right}
+.res tr+tr{border-top:1px solid var(--ln)}
+.note{font-size:14px;background:color-mix(in srgb,var(--ac) 12%,var(--sf));border-left:4px solid var(--ac);padding:8px 10px;border-radius:4px}
+.mu{color:var(--mu);font-size:14px;margin:0}
+.tw{overflow-x:auto}
+.tb th,.tb td{border-bottom:1px solid var(--ln);padding:7px 8px;text-align:left;vertical-align:top}.tb th{font-size:13px;color:var(--mu);font-weight:600}
+.ins{background:color-mix(in srgb,var(--ac) 12%,var(--sf));padding:8px 12px;border-radius:8px;margin:8px 0}
+section.full{margin-bottom:18px}section.full h2{font-size:22px;margin:0 0 8px}
+ol.rf{margin:0;padding-left:20px;max-width:70ch}ol.rf li{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="w"><header>
+<h1>Lab Maya Hukum Dasar Kimia</h1>
+<p class="lead">Kimia, Fase E (Kelas X). Pilih alat dan bahan, atur variabel, jalankan simulasi, lalu simpan hasilnya. Bandingkan skenario untuk menemukan apa yang tetap pada setiap hukum.</p>
+</header></div>
+<div id="tabs" role="tablist" aria-label="Pilih eksperimen"></div>
+<main class="w" id="m">
+<div id="ctl"></div>
+<div>
+<div class="stage"><p class="law" id="law"></p><div id="vis"></div></div>
+</div>
+<div><div class="pn res"><h3>Hasil pengamatan</h3><div id="res"></div></div></div>
+</main>
+<div class="w">
+<section class="full pn"><h2>Perbandingan skenario</h2><div id="cmp"></div></section>
+<section class="full pn"><h2>Peta perbandingan lima hukum</h2><div class="tw"><table class="tb">
+<tr><th>Hukum<th>Yang diamati<th>Yang tetap atau sederhana<th>Syarat berlaku</tr>
+<tr><td>Kekekalan massa (Lavoisier)<td>Massa seluruh zat sebelum dan sesudah reaksi<td>Jumlah massa sama<td>Sistem tertutup</tr>
+<tr><td>Perbandingan tetap (Proust)<td>Massa unsur dalam satu senyawa<td>Perbandingan massa unsur<td>Senyawa yang sama, dari sumber apa pun</tr>
+<tr><td>Perbandingan berganda (Dalton)<td>Dua senyawa dari unsur yang sama<td>Massa unsur kedua berbanding bilangan bulat sederhana<td>Massa unsur pertama dibuat tetap</tr>
+<tr><td>Gay-Lussac<td>Volume gas yang bereaksi dan hasilnya<td>Perbandingan volume berupa bilangan bulat sederhana<td>Suhu dan tekanan sama, hanya zat gas</tr>
+<tr><td>Avogadro<td>Jumlah molekul gas<td>Volume sama, jumlah molekul sama<td>Suhu dan tekanan sama</tr>
+</table></div></section>
+<section class="full pn"><h2>Pertanyaan refleksi</h2><ol class="rf">
+<li>Mengapa massa pada labu terbuka tampak berubah, padahal hukum Lavoisier tetap berlaku?</li>
+<li>Apa perbedaan pokok antara hukum Proust dan hukum Dalton?</li>
+<li>Gay-Lussac membandingkan volume gas, sedangkan Avogadro menjelaskan alasannya. Bagaimana kaitan keduanya?</li>
+</ol></section>
+</div>
+<script>
+const $=s=>document.querySelector(s),F=n=>(+n).toLocaleString('id-ID',{maximumFractionDigits:2}),gcd=(a,b)=>b?gcd(b,a%b):a;
+const AM='#f2a31b',CY='#2bb3c0',CO='#e4572e',GR='#8aa0a6',VI='#9b8cf0';
+const z=x=>Math.abs(x)<.005?0:x;
+const bars=(it,mx,u)=>'<div class="bars">'+it.map(([l,v,c])=>`<div class="b"><em>${F(v)}${u}</em><div class="bw"><div class="bf" style="height:${Math.max(1.5,v/mx*100)}%;background:${c}"></div></div><span>${l}</span></div>`).join('')+'</div>';
+const grp=(h,b)=>`<div class="grp"><h4>${h}</h4>${b}</div>`;
+const wait='<p class="ghost">Jalankan simulasi untuk melihat hasil.</p>';
+/* data */
+const R1=[
+{id:'caco3',n:'Batu kapur + asam klorida',re:[{n:'CaCO₃',c:1,M:100},{n:'HCl',c:2,M:36.5}],pr:[{n:'CaCl₂',c:1,M:111},{n:'H₂O',c:1,M:18},{n:'CO₂',c:1,M:44,g:1}]},
+{id:'agcl',n:'Perak nitrat + natrium klorida',re:[{n:'AgNO₃',c:1,M:170},{n:'NaCl',c:1,M:58.5}],pr:[{n:'AgCl',c:1,M:143.5},{n:'NaNO₃',c:1,M:85}]},
+{id:'mg',n:'Magnesium dibakar dengan oksigen',re:[{n:'Mg',c:2,M:24},{n:'O₂',c:1,M:32,g:1}],pr:[{n:'MgO',c:2,M:40}]}];
+const D2=[{id:'mgo',n:'Magnesium oksida',f:'MgO',A:'Mg',B:'O',ra:3,rb:2},{id:'h2o',n:'Air',f:'H₂O',A:'H',B:'O',ra:1,rb:8},{id:'co2',n:'Karbon dioksida',f:'CO₂',A:'C',B:'O',ra:3,rb:8},{id:'fes',n:'Besi(II) sulfida',f:'FeS',A:'Fe',B:'S',ra:7,rb:4}];
+const D3=[{id:'co',n:'Karbon dan oksigen',A:'C',B:'O',c1:'CO',c2:'CO₂',a1:12,b1:16,a2:12,b2:32},{id:'no',n:'Nitrogen dan oksigen',A:'N',B:'O',c1:'NO',c2:'NO₂',a1:14,b1:16,a2:14,b2:32},{id:'hh',n:'Hidrogen dan oksigen',A:'H',B:'O',c1:'H₂O',c2:'H₂O₂',a1:2,b1:16,a2:2,b2:32},{id:'so',n:'Belerang dan oksigen',A:'S',B:'O',c1:'SO₂',c2:'SO₃',a1:32,b1:32,a2:32,b2:48},{id:'fe',n:'Besi dan oksigen',A:'Fe',B:'O',c1:'FeO',c2:'Fe₂O₃',a1:56,b1:16,a2:112,b2:48}];
+const D4=[{id:'hcl',n:'H₂ + Cl₂ → 2HCl',re:[['H₂',1],['Cl₂',1]],pr:[['HCl',2]]},{id:'nh3',n:'N₂ + 3H₂ → 2NH₃',re:[['N₂',1],['H₂',3]],pr:[['NH₃',2]]},{id:'h2o',n:'2H₂ + O₂ → 2H₂O',re:[['H₂',2],['O₂',1]],pr:[['H₂O',2,1]]},{id:'ch4',n:'CH₄ + 2O₂ → CO₂ + 2H₂O',re:[['CH₄',1],['O₂',2]],pr:[['CO₂',1],['H₂O',2,1]]}];
+const G5=[['H₂',2,AM],['He',4,VI],['N₂',28,CY],['O₂',32,CO],['CO₂',44,GR],['Cl₂',71,'#4cc38a']];
+const FL='M190 60h40v52l50 88q8 15-10 15h-120q-18 0-10-15l50-88z';
+const gs=G5.map((g,i)=>[i,g[0]+' (Mr '+g[1]+')']);
+/* labs */
+const labs=[
+{t:'Kekekalan massa',s:'Lavoisier',col:'#1f7a6d',law:'Massa zat sebelum dan sesudah reaksi sama di dalam sistem tertutup.',
+ctrl:[{k:'app',s:1,t:'ch',d:'c',o:[['c','Labu tertutup + balon','Semua zat, termasuk gas, tetap di dalam sistem.'],['o','Labu terbuka','Gas bisa keluar atau masuk dari udara.']]},
+{k:'mat',s:2,t:'sel',d:'caco3',o:R1.map(r=>[r.id,r.n])},
+{k:'m',s:3,t:'rg',l:'Massa pereaksi pertama',min:1,max:20,q:1,u:' g',d:5}],
+calc(s){const r=R1.find(x=>x.id==s.mat),n=s.m/(r.re[0].c*r.re[0].M),sp=x=>({...x,m:n*x.c*x.M}),re=r.re.map(sp),pr=r.pr.map(sp),cl=s.app=='c',sm=l=>l.filter(x=>cl||!x.g).reduce((a,x)=>a+x.m,0),bef=sm(re),aft=sm(pr),df=z(aft-bef),lost=pr.filter(x=>x.g).map(x=>x.n).join(', '),gain=re.filter(x=>x.g).map(x=>x.n).join(', ');
+let note=cl?'Sistem tertutup: massa sebelum sama dengan massa sesudah. Hukum Kekekalan Massa terbukti.':df==0?'Tidak ada gas yang terlibat, jadi massa tetap sama walau labu terbuka.':df<0?`Massa tampak berkurang ${F(-df)} g karena gas ${lost} lepas ke udara. Massa tidak hilang: jika gas itu ikut ditimbang, totalnya sama.`:`Massa tampak bertambah ${F(df)} g karena ${gain} dari udara ikut bereaksi.`;
+return{r,re,pr,bef,aft,cl,lost,gain,key:`${F(bef)} g → ${F(aft)} g`,inv:['Selisih massa (sesudah − sebelum)',F(df)+' g'],note,rows:[['Pereaksi',re.map(x=>x.n+' '+F(x.m)+' g').join('; ')],['Hasil reaksi',pr.map(x=>x.n+' '+F(x.m)+' g').join('; ')],['Massa di neraca sebelum',F(bef)+' g'],['Massa di neraca sesudah',F(aft)+' g'],['Selisih',F(df)+' g']]}},
+vis(s,c,d){const o=!c.cl;return`<svg viewBox="0 0 420 250" class="sv"><rect x="100" y="218" width="220" height="18" rx="4" fill="#5d7c86"/><clipPath id="fc"><path d="${FL}"/></clipPath><rect clip-path="url(#fc)" x="120" y="150" width="180" height="70" fill="${d?CY:AM}"/><path d="${FL}" fill="none" stroke="#cfe3e6" stroke-width="3"/>${o?'':`<rect x="188" y="52" width="44" height="10" rx="3" fill="#8a6a4a"/><ellipse cx="210" cy="28" rx="${d&&c.lost?34:22}" ry="${d&&c.lost?30:22}" fill="#9bd7e0" opacity=".75"/>`}${d&&o&&c.lost?`<text x="240" y="40">↑ ${c.lost} lepas</text>`:''}${d&&o&&c.gain?`<text x="240" y="40">↓ ${c.gain} masuk dari udara</text>`:''}</svg><div class="reads"><div><small>Sebelum</small><b>${F(c.bef)} g</b></div><div><small>Sesudah</small><b>${d?F(c.aft)+' g':'—'}</b></div></div>`}},
+{t:'Perbandingan tetap',s:'Proust',col:'#b4541a',law:'Perbandingan massa unsur-unsur dalam suatu senyawa selalu tetap.',
+ctrl:[{k:'app',s:1,t:'ch',d:'s',o:[['s','Sintesis di laboratorium','Unsur direaksikan di dalam krus.'],['n','Sampel dari alam','Senyawa yang sama dari sumber alami.']]},
+{k:'mat',s:2,t:'sel',d:'mgo',o:D2.map(k=>[k.id,`${k.n} (${k.f})`])},
+{k:'a',s:3,t:'rg',l:'Massa unsur pertama',min:1,max:20,q:1,u:' g',d:10},{k:'b',s:3,t:'rg',l:'Massa unsur kedua',min:1,max:20,q:1,u:' g',d:10}],
+calc(s){const k=D2.find(x=>x.id==s.mat),a=+s.a,b=+s.b,t=Math.min(a/k.ra,b/k.rb),ra=t*k.ra,rb=t*k.rb,la=a-ra,lb=b-rb,ex=la>.005?k.A:lb>.005?k.B:'';
+return{k,a,b,ra,rb,cm:ra+rb,la,lb,key:`${k.A} : ${k.B} = ${F(ra)} : ${F(rb)} g`,inv:['Perbandingan massa '+k.A+' : '+k.B,`${k.ra} : ${k.rb}`],note:(ex?`Unsur ${ex} berlebih dan tersisa. `:'')+`Yang bereaksi selalu ${k.A} : ${k.B} = ${k.ra} : ${k.rb}, baik dari ${s.app=='s'?'sintesis':'sampel alam'} maupun sumber lain.`,rows:[[`Massa ${k.A} bereaksi`,F(ra)+' g'],[`Massa ${k.B} bereaksi`,F(rb)+' g'],['Perbandingan bereaksi',`${F(ra)} : ${F(rb)} = ${k.ra} : ${k.rb}`],[`${k.f} terbentuk`,F(t*(k.ra+k.rb))+' g'],['Sisa',`${k.A} ${F(la)} g; ${k.B} ${F(lb)} g`]]}},
+vis(s,c,d){const mx=Math.max(c.a,c.b,c.cm),k=c.k;return`<div class="grps">${grp('Sebelum reaksi',bars([[k.A,c.a,AM],[k.B,c.b,CY]],mx,' g'))}${grp('Sesudah reaksi',d?bars([[k.f,c.cm,CO],['sisa '+k.A,c.la,AM],['sisa '+k.B,c.lb,CY]],mx,' g'):wait)}</div>`}},
+{t:'Perbandingan berganda',s:'Dalton',col:'#5b4bb5',law:'Jika dua unsur membentuk lebih dari satu senyawa, massa unsur kedua yang bergabung dengan massa unsur pertama yang tetap berbanding sebagai bilangan bulat sederhana.',
+ctrl:[{k:'app',s:1,t:'ch',d:'s',o:[['s','Sintesis','Unsur pertama direaksikan dengan unsur kedua.'],['a','Analisis','Senyawa diuraikan, lalu massa unsurnya ditimbang.']]},
+{k:'mat',s:2,t:'sel',d:'co',o:D3.map(p=>[p.id,`${p.n}: ${p.c1} dan ${p.c2}`])},
+{k:'a',s:3,t:'rg',l:'Massa unsur pertama (tetap)',min:1,max:20,q:1,u:' g',d:10}],
+calc(s){const p=D3.find(x=>x.id==s.mat),a=+s.a,B1=a*p.b1/p.a1,B2=a*p.b2/p.a2,x=p.b1*p.a2,y=p.b2*p.a1,g=gcd(x,y),r=`${x/g} : ${y/g}`;
+return{p,a,B1,B2,key:`${p.B} dalam ${p.c1} : ${p.c2} = ${r}`,inv:[`Perbandingan massa ${p.B} (${p.c1} : ${p.c2})`,r],note:`Dengan ${F(a)} g ${p.A} tetap, massa ${p.B} pada ${p.c1} dan ${p.c2} berbanding ${r}, yaitu bilangan bulat sederhana. Coba ubah massa ${p.A}: perbandingannya tidak berubah.`,rows:[[`Massa ${p.A} (tetap)`,F(a)+' g'],[`Massa ${p.B} dalam ${p.c1}`,F(B1)+' g'],[`Massa ${p.B} dalam ${p.c2}`,F(B2)+' g'],['Massa senyawa 1 / 2',`${F(a+B1)} g / ${F(a+B2)} g`],[`Perbandingan ${p.B}`,r]]}},
+vis(s,c,d){const p=c.p,mx=Math.max(c.a+c.B2,c.a);return`<div class="grps">${grp('Massa unsur pertama tetap',bars([[p.A,c.a,AM]],mx,' g'))}${d?grp('Senyawa 1: '+p.c1,bars([[p.A,c.a,AM],[p.B,c.B1,CY]],mx,' g'))+grp('Senyawa 2: '+p.c2,bars([[p.A,c.a,AM],[p.B,c.B2,CO]],mx,' g')):wait}</div>`}},
+{t:'Gay-Lussac',s:'Volume gas',col:'#0d6fa8',law:'Pada suhu dan tekanan sama, volume gas yang bereaksi dan hasil reaksi (gas) berbanding sebagai bilangan bulat sederhana.',
+ctrl:[{k:'app',s:1,t:'ch',d:'g',o:[['g','Eudiometer, T dan P sama','Semua zat diukur sebagai gas.'],['c','Eudiometer + pendingin','Uap air mengembun menjadi cair.']]},
+{k:'mat',s:2,t:'sel',d:'nh3',o:D4.map(r=>[r.id,r.n])},
+{k:'a',s:3,t:'rg',l:'Volume gas pertama',min:5,max:100,q:5,u:' mL',d:20},{k:'b',s:3,t:'rg',l:'Volume gas kedua',min:5,max:100,q:5,u:' mL',d:60}],
+calc(s){const r=D4.find(x=>x.id==s.mat),a=+s.a,b=+s.b,t=Math.min(a/r.re[0][1],b/r.re[1][1]),cd=s.app=='c',ra=t*r.re[0][1],rb=t*r.re[1][1],pv=r.pr.map(p=>[p[0],cd&&p[2]?0:t*p[1],p[2]]),vs=[ra,rb,...pv.map(p=>p[1])].filter(v=>v>0),mn=Math.min(...vs),ra2=vs.map(v=>F(v/mn)).join(' : '),wc=cd&&r.pr.some(p=>p[2]);
+return{r,a,b,ra,rb,pv,mx:Math.max(a,b,...pv.map(p=>p[1])),key:'Perbandingan volume = '+ra2,inv:['Perbandingan volume gas (bereaksi : hasil)',ra2],note:wc?'Air berwujud cair sehingga volumenya diabaikan. Hukum Gay-Lussac hanya membandingkan zat berwujud gas.':`Volume gas bereaksi dan hasilnya berbanding ${ra2}, sama dengan perbandingan koefisien reaksi.`+(a-ra>.005||b-rb>.005?' Gas berlebih tidak ikut bereaksi.':''),rows:[['Volume bereaksi',`${r.re[0][0]} ${F(ra)} mL; ${r.re[1][0]} ${F(rb)} mL`],['Volume sisa',`${r.re[0][0]} ${F(a-ra)} mL; ${r.re[1][0]} ${F(b-rb)} mL`],['Volume hasil',pv.map(p=>p[0]+' '+F(p[1])+' mL').join('; ')],['Perbandingan volume',ra2]]}},
+vis(s,c,d){const r=c.r;return`<div class="grps">${grp('Sebelum reaksi',bars([[r.re[0][0],c.a,AM],[r.re[1][0],c.b,CY]],c.mx,' mL'))}${grp('Sesudah reaksi',d?bars([['sisa '+r.re[0][0],c.a-c.ra,AM],['sisa '+r.re[1][0],c.b-c.rb,CY],...c.pv.map((p,i)=>[p[0],p[1],i?VI:CO])],c.mx,' mL'):wait)}</div>`}},
+{t:'Avogadro',s:'Jumlah molekul',col:'#a1316b',law:'Pada suhu dan tekanan sama, gas yang volumenya sama mengandung jumlah molekul yang sama.',
+ctrl:[{k:'app',s:1,t:'ch',d:'s',o:[['s','Balon gas pada STP','0 °C, 1 atm: 1 mol gas = 22,4 L.'],['r','Balon gas pada RTP','25 °C, 1 atm: 1 mol gas = 24,5 L.']]},
+{k:'ga',s:2,t:'sel',l:'Gas A',d:'0',o:gs},{k:'gb',s:2,t:'sel',l:'Gas B',d:'3',o:gs},
+{k:'va',s:3,t:'rg',l:'Volume balon A',min:1,max:10,q:1,u:' L',d:5},{k:'vb',s:3,t:'rg',l:'Volume balon B',min:1,max:10,q:1,u:' L',d:5}],
+calc(s){const Vm=s.app=='s'?22.4:24.5,gA=G5[s.ga],gB=G5[s.gb],va=+s.va,vb=+s.vb,na=va/Vm,nb=vb/Vm,Na=na*6.022e23,Nb=nb*6.022e23,mn=Math.min(Na,Nb),r=`${F(Na/mn)} : ${F(Nb/mn)}`,mol=N=>F(N/1e23)+' ×10²³';
+return{gA,gB,va,vb,Na,Nb,key:'Molekul A : B = '+r,inv:['Perbandingan jumlah molekul A : B',r],note:va==vb?`Volume sama pada T dan P sama, jadi jumlah molekul sama, walau massa ${gA[0]} dan ${gB[0]} berbeda.`:'Volume berbeda: jumlah molekul sebanding dengan volume gas. Coba samakan kedua volume.',rows:[['Mol A / B',`${F(na)} / ${F(nb)} mol`],['Molekul A',mol(Na)],['Molekul B',mol(Nb)],['Massa A / B',`${F(na*gA[1])} / ${F(nb*gB[1])} g`],['Perbandingan molekul',r]]}},
+vis(s,c,d){const bl=(cx,v,g,N)=>{const r=26*Math.cbrt(v),cnt=Math.max(1,Math.round(N/1e22));let dt='';if(d)for(let i=0;i<cnt;i++){const an=i*2.4,rd=r*.82*Math.sqrt((i+.5)/cnt);dt+=`<circle class="dt" cx="${(cx+rd*Math.cos(an)).toFixed(1)}" cy="${(92+rd*1.1*Math.sin(an)).toFixed(1)}" r="3" fill="${g[2]}"/>`}
+return`<ellipse cx="${cx}" cy="92" rx="${r}" ry="${r*1.1}" fill="${g[2]}" fill-opacity=".15" stroke="${g[2]}" stroke-width="2.5"/><path d="M${cx} ${92+r*1.1}v16" stroke="#cfe3e6"/>${dt}<text x="${cx}" y="190" text-anchor="middle">${g[0]}, ${F(v)} L</text>`};
+return`<svg viewBox="0 0 420 200" class="sv">${bl(110,c.va,c.gA,c.Na)}${bl(310,c.vb,c.gB,c.Nb)}</svg>`+(d?'<p class="cap">Setiap titik mewakili sekitar 1×10²² molekul.</p>':wait)}}
+];
+/* state */
+let cur=0,res=[],saved=[],busy=false;const S=labs.map(l=>Object.fromEntries(l.ctrl.map(c=>[c.k,c.d])));
+const fld=(c,s)=>c.t=='ch'?'<div class="chs">'+c.o.map(([v,l,d])=>`<button class="ch${s[c.k]==v?' on':''}" data-k="${c.k}" data-v="${v}" aria-pressed="${s[c.k]==v}"><b>${l}</b><small>${d}</small></button>`).join('')+'</div>'
+:c.t=='sel'?`<label class="fl">${c.l||'Reaksi atau bahan'}<select data-k="${c.k}">`+c.o.map(([v,l])=>`<option value="${v}"${s[c.k]==v?' selected':''}>${l}</option>`).join('')+'</select></label>'
+:`<label class="fl">${c.l}: <b id="o_${c.k}">${F(s[c.k])}${c.u}</b><input type="range" data-k="${c.k}" data-u="${c.u}" min="${c.min}" max="${c.max}" step="${c.q}" value="${s[c.k]}"></label>`;
+function ctl(){const L=labs[cur],s=S[cur];let h='';[['Pilih alat',1],['Pilih bahan',2],['Atur variabel',3]].forEach(([t,n])=>{h+=`<section class="pn"><h3><span class="n">${n}</span>${t}</h3>`+L.ctrl.filter(c=>c.s==n).map(c=>fld(c,s)).join('')+'</section>'});$('#ctl').innerHTML=h+`<button class="run" id="go"${busy?' disabled':''}>Jalankan simulasi</button>`}
+function stage(){const L=labs[cur],s=S[cur],c=L.calc(s);$('#law').innerHTML=`<b>${L.t} (${L.s}).</b> ${L.law}`;$('#vis').innerHTML=(busy?'<div class="work">Reaksi berlangsung…</div>':'')+L.vis(s,c,!!res[cur]&&!busy)}
+function showRes(){const c=res[cur],el=$('#res');if(!c){el.innerHTML='<p class="mu">Belum ada hasil. Atur alat, bahan, dan variabel, lalu tekan “Jalankan simulasi”.</p>';return}
+el.innerHTML=`<table>${c.rows.map(r=>`<tr><th>${r[0]}<td>${r[1]}</tr>`).join('')}</table><p class="note">${c.note}</p><button class="sv2" id="svb">Simpan ke perbandingan</button>`}
+function savedR(){const el=$('#cmp');if(!saved.length){el.innerHTML='<p class="mu">Belum ada skenario. Jalankan simulasi, tekan “Simpan ke perbandingan”, lalu ubah alat, bahan, atau variabel dan simpan lagi.</p>';return}
+let h='<div class="tw"><table class="tb"><tr><th>#<th>Hukum<th>Alat<th>Bahan<th>Variabel<th>Hasil kunci<th>Besaran pembanding</tr>'+saved.map((r,i)=>`<tr><td>${i+1}<td>${r.law}<td>${r.a}<td>${r.b}<td>${r.v}<td>${r.key}<td>${r.il}: <b>${r.iv}</b></tr>`).join('')+'</table></div>';
+const g={};saved.forEach(r=>(g[r.law]??=[]).push(r));
+h+=Object.entries(g).filter(([,a])=>a.length>1).map(([k,a])=>{const v=[...new Set(a.map(r=>r.iv))];return`<p class="ins"><b>${k}:</b> ${a[0].il} ${v.length==1?`selalu <b>${v[0]}</b> pada ${a.length} skenario. Inilah besaran yang tetap.`:`berbeda antarskenario (${v.join(' | ')}). Periksa alat, bahan, atau variabel mana yang menyebabkannya.`}</p>`}).join('');
+el.innerHTML=h+'<button class="ghostb" id="clr">Hapus semua skenario</button>'}
+function build(){$('#m').style.setProperty('--ac',labs[cur].col);$('#tabs').innerHTML=labs.map((l,i)=>`<button class="tab" role="tab" data-tab="${i}" aria-selected="${i==cur}" style="--c:${l.col}">${l.t}<small>${l.s}</small></button>`).join('');ctl();stage();showRes()}
+function chg(re){res[cur]=null;if(re)ctl();stage();showRes()}
+function run(){if(busy)return;busy=true;ctl();stage();setTimeout(()=>{busy=false;res[cur]=labs[cur].calc(S[cur]);ctl();stage();showRes()},1100)}
+function save(){const L=labs[cur],s=S[cur],c=res[cur];if(!c)return;const g=n=>L.ctrl.filter(x=>x.s==n),ol=x=>x.o.find(o=>o[0]==s[x.k])[1];
+saved.push({law:L.t,a:g(1).map(ol).join(', '),b:g(2).map(x=>(x.l?x.l+': ':'')+ol(x)).join('; '),v:g(3).map(x=>`${x.l}: ${F(s[x.k])}${x.u}`).join('; '),key:c.key,il:c.inv[0],iv:c.inv[1]});savedR()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-k],#go,#svb,#clr');if(!t)return;
+if(t.dataset.tab!=null){cur=+t.dataset.tab;build()}else if(t.id=='go')run();else if(t.id=='svb')save();else if(t.id=='clr'){saved=[];savedR()}
+else if(t.tagName=='BUTTON'&&t.dataset.k){S[cur][t.dataset.k]=t.dataset.v;chg(true)}});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.k||t.tagName=='BUTTON')return;S[cur][t.dataset.k]=t.value;const o=document.getElementById('o_'+t.dataset.k);if(o)o.textContent=F(t.value)+(t.dataset.u||'');chg(false)});
+build();savedR();
+</script>
+</body>
+</html>
